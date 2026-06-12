@@ -1,0 +1,34 @@
+name: Mirror Github to Gitee
+
+on:
+  push:
+    branches:
+      - master # 或 main
+  schedule:
+    - cron: '0 0 * * *' # 每天定时同步，可根据需要调整
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      # 1. 获取需要同步的仓库列表（排除私有和 Fork 仓库）
+      - name: Get repository list exclude private and fork
+        id: repo
+        uses: yi-Xu-0100/repo-list-generator@v1.0.1
+        with:
+          # 注意：此处的账户名需根据你的实际情况修改
+          my_token: ${{ secrets.REPO_LIST_TOKEN }} # 需要一个具备读取仓库权限的 GitHub Token
+          account: nothing248
+          exclude_private: true
+          exclude_fork: true
+
+      # 2. 执行同步操作
+      - name: Mirror repository list exclude private and fork
+        uses: Yikun/hub-mirror-action@master
+        with:
+          src: github/nothing248
+          dst: gitee/self_5
+          dst_key: ${{ secrets.GITEE_PRIVATE_KEY }}
+          dst_token: ${{ secrets.GITEE_TOKEN }}
+          static_list: ${{ steps.repo.outputs.repoList }}
+          black_list: "nothing248.github.io"
