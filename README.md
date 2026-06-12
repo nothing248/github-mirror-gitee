@@ -30,6 +30,7 @@
 以下仓库已被排除，不会同步：
 
 - `nothing248.github.io`
+- `github-mirror-gitee`（本仓库）
 
 如需添加更多排除项，编辑 `.github/workflows/mirror-to-gitee.yml` 中的 `black_list` 字段，多个仓库用逗号分隔。
 

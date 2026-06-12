@@ -31,4 +31,4 @@ jobs:
           dst_key: ${{ secrets.GITEE_PRIVATE_KEY }}
           dst_token: ${{ secrets.GITEE_TOKEN }}
           static_list: ${{ steps.repo.outputs.repoList }}
-          black_list: "nothing248.github.io"
+          black_list: "nothing248.github.io,github-mirror-gitee"
